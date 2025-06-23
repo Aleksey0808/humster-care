@@ -15,13 +15,11 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 const SettingsScreen = ({ navigation }) => {
 
 const handlePolicy = () => {
-  Linking.openURL('https://bitcoinpro.click/forestarrow-policy');
-  isSoundOn && playClickSound()
+  Linking.openURL('https://investbit.digital/humsterarev-policy');
 };
 
 const handleTerms = () => {
-  Linking.openURL('https://bitcoinpro.click/forestarrow-terms');
-  isSoundOn && playClickSound()
+  Linking.openURL('https://investbit.digital/humsterarev-terms');
 };
 
   return (
