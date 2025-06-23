@@ -91,7 +91,8 @@
             ]
           }
         }
-      ]
+      ],
+      "react-native-appsflyer"
     ],
     "extra": {
       "eas": {
