@@ -4,11 +4,11 @@
     "slug": "humstercare",
     "version": "1.0.0",
     "orientation": "default",
-    "icon": "./assets/logoIos.png",
+    "icon": "./assets/logoAndroid.png",
     "userInterfaceStyle": "light",
     "newArchEnabled": true,
     "splash": {
-      "image": "./assets/logoIos.png",
+      "image": "./assets/logoAndroid.png",
       "resizeMode": "contain",
       "backgroundColor": "#ffffff"
     },
@@ -42,7 +42,7 @@
     "android": {
       "workflow": "managed",
       "adaptiveIcon": {
-        "foregroundImage": "./assets/logoIos.png",
+        "foregroundImage": "./assets/logoAndroid.png",
         "backgroundColor": "#ffffff"
       },
       "package": "com.humstercarev",
@@ -52,7 +52,7 @@
       "googleServicesFile": "./app/google-services.json"
     },
     "web": {
-      "favicon": "./assets/logoIos.png"
+      "favicon": "./assets/logoAndroid.png"
     },
     "plugins": [
       "@react-native-firebase/app",
@@ -68,6 +68,7 @@
           "userTrackingPermission": "This identifier will be used to deliver personalized ads to you."
         }
       ],
+      "react-native-appsflyer",
       [
         "expo-build-properties",
         {
@@ -95,7 +96,7 @@
     ],
     "extra": {
       "eas": {
-        "projectId": "",
+        "projectId": "63997886-1de3-4d8c-8481-142ccfc7802e",
         "build": {
           "experimental": {
             "ios": {
@@ -115,12 +116,12 @@
         }
       }
     },
-    "runtimeVersion": "1.0.1",
+    "runtimeVersion": "1.0.0",
     "updates": {
       "requestHeaders": {
         "expo-channel-name": "humstercare"
       },
-      "url": ""
+      "url": "https://u.expo.dev/63997886-1de3-4d8c-8481-142ccfc7802e"  
     }
   }
 }
