@@ -5,18 +5,18 @@ workflows:
     max_build_duration: 120
     instance_type: mac_mini_m2
     integrations: 
-      app_store_connect: ChickenBarrier      
+      app_store_connect: HumsterCare        
     environment: 
       ios_signing:         
         distribution_type: app_store
-        bundle_identifier: com.chickenbarrier
+        bundle_identifier: com.humstercarev
       vars:
-        APP_STORE_APPLE_ID: "susatnemper095@gmail.com"
-        APP_STORE_CONNECT_API_PRIVATE_KEY: "MIGTAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBHkwdwIBAQQgoJTpCFqwTTpA+VVj0kfZM4gAIM+ckMesEY1yq//BtgSgCgYIKoZIzj0DAQehRANCAARSsm0H3Kdmbe659dvVgmk9zGmrZMQIq2lBu4rMADwF4N0GvUDfUootGDK1Ovzrucd0Avi3huLFSr5ziMMW1a29"
-        APP_STORE_CONNECT_API_KEY_ID: "D3WFFJLRLC"
-        BUNDLE_ID: "com.chickenbarrier"
-        XCODE_WORKSPACE: "ChickenBarrier.xcworkspace"
-        XCODE_SCHEME: "ChickenBarrier"
+        APP_STORE_APPLE_ID: "oluyemi319@gmail.com"
+        APP_STORE_CONNECT_API_PRIVATE_KEY: "MIGTAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBHkwdwIBAQQgYq2IDFJZNc+WGNl7vRf4jnprIdi0axOBuyceEvVAV4WgCgYIKoZIzj0DAQehRANCAAQYdGTBUzY3DulJq2IXbYA26xvh5lUvz69kfHc3J5fD8l3vYt4tRjGcWpUblMClnwSwu5Zhi0NZgaaf+I0WjT2Y"
+        APP_STORE_CONNECT_API_KEY_ID: "6Q2Q9HS64J"
+        BUNDLE_ID: "com.humstercarev"
+        XCODE_WORKSPACE: "HumsterCare.xcworkspace"
+        XCODE_SCHEME: "HumsterCare"
       xcode: latest
       cocoapods: default
     scripts:
@@ -29,10 +29,10 @@ workflows:
       - name: Copy entitlements files
         script: |
           echo "Copying entitlements files..."
-          cp ChickenBarrier.entitlements ios/ChickenBarrier/ChickenBarrier.entitlements
+          cp HumsterCare.entitlements ios/HumsterCare/HumsterCare.entitlements
           cp OneSignalNotificationServiceExtension.entitlements ios/OneSignalNotificationServiceExtension/OneSignalNotificationServiceExtension.entitlements
           echo "Copied entitlements files:"
-          ls -l ios/ChickenBarrier/ChickenBarrier.entitlements
+          ls -l ios/HumsterCare/HumsterCare.entitlements
           ls -l ios/OneSignalNotificationServiceExtension/OneSignalNotificationServiceExtension.entitlements
       - name: Set Info.plist values
         script: |
@@ -48,7 +48,7 @@ workflows:
         script: |
           cd $CM_BUILD_DIR/ios
           LATEST_BUILD_NUMBER=$(app-store-connect get-latest-app-store-build-number "$APP_STORE_APPLE_ID")
-          agvtool new-version -all 5
+          agvtool new-version -all 2
       - name: Build ipa for distribution
         script: |
           xcode-project build-ipa \
@@ -83,11 +83,11 @@ workflows:
     instance_type: mac_mini_m2
     environment:
       android_signing:
-        - ChickenBarrier
+        - HumsterCare
       groups:
         - google_play
       vars:
-        PACKAGE_NAME: "com.chickenbarrier"
+        PACKAGE_NAME: "com.humstercarev"
     scripts:
       - name: Set Android SDK location
         script: | 

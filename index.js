@@ -1,8 +1,1 @@
-import { registerRootComponent } from 'expo';
-
-import App from './App';
-
-// registerRootComponent calls AppRegistry.registerComponent('main', () => App);
-// It also ensures that whether you load the app in Expo Go or in a native build,
-// the environment is set up appropriately
-registerRootComponent(App);
+"use strict";var _expo=require("expo"),_App=_interopRequireDefault(require("./App"));function _interopRequireDefault(e){return e&&e.__esModule?e:{default:e}}(0,_expo.registerRootComponent)(_App.default);
