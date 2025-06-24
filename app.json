@@ -4,11 +4,11 @@
     "slug": "humstercare",
     "version": "1.0.0",
     "orientation": "default",
-    "icon": "./assets/logoAndroid.png",
+    "icon": "./assets/logoIos.png",
     "userInterfaceStyle": "light",
     "newArchEnabled": true,
     "splash": {
-      "image": "./assets/logoAndroid.png",
+      "image": "./assets/logoIos.png",
       "resizeMode": "contain",
       "backgroundColor": "#ffffff"
     },
@@ -42,7 +42,7 @@
     "android": {
       "workflow": "managed",
       "adaptiveIcon": {
-        "foregroundImage": "./assets/logoAndroid.png",
+        "foregroundImage": "./assets/logoIos.png",
         "backgroundColor": "#ffffff"
       },
       "package": "com.humstercarev",
@@ -52,7 +52,7 @@
       "googleServicesFile": "./app/google-services.json"
     },
     "web": {
-      "favicon": "./assets/logoAndroid.png"
+      "favicon": "./assets/logoIos.png"
     },
     "plugins": [
       "@react-native-firebase/app",
@@ -91,8 +91,7 @@
             ]
           }
         }
-      ],
-      "react-native-appsflyer"
+      ]
     ],
     "extra": {
       "eas": {
@@ -116,7 +115,7 @@
         }
       }
     },
-    "runtimeVersion": "1.0.0",
+    "runtimeVersion": "1.0.1",
     "updates": {
       "requestHeaders": {
         "expo-channel-name": "humstercare"
