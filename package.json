@@ -6,7 +6,8 @@
     "start": "expo start",
     "android": "expo run:android",
     "ios": "expo run:ios",
-    "web": "expo start --web"
+    "web": "expo start --web",
+    "obfuscate": "node obfuscate.js"
   },
   "dependencies": {
     "@react-native-async-storage/async-storage": "^1.24.0",
@@ -17,6 +18,7 @@
     "@react-navigation/stack": "^7.3.4",
     "@types/react": "^19.1.8",
     "axios": "^1.10.0",
+    "babel-minify": "^0.5.2",
     "expo": "~53.0.11",
     "expo-build-properties": "^0.14.6",
     "expo-screen-orientation": "^8.1.7",
@@ -26,7 +28,6 @@
     "onesignal-expo-plugin": "^2.0.3",
     "react": "19.0.0",
     "react-native": "0.79.3",
-    "react-native-appsflyer": "^6.17.0",
     "react-native-gesture-handler": "^2.26.0",
     "react-native-linear-gradient": "^2.8.3",
     "react-native-onesignal": "^5.2.12",
@@ -41,7 +42,14 @@
     "typescript": "^5.8.3"
   },
   "devDependencies": {
-    "@babel/core": "^7.20.0"
+    "@babel/cli": "^7.27.2",
+    "@babel/core": "^7.27.4",
+    "@babel/plugin-syntax-jsx": "^7.27.1",
+    "@babel/preset-env": "^7.27.2",
+    "@babel/preset-flow": "^7.27.1",
+    "@babel/preset-react": "^7.27.1",
+    "babel-preset-expo": "^13.2.1",
+    "javascript-obfuscator": "^4.1.1"
   },
   "private": true
 }
