@@ -22,7 +22,7 @@
     "expo-screen-orientation": "^8.1.7",
     "expo-status-bar": "~2.2.3",
     "expo-tracking-transparency": "^5.2.4",
-    "expo-updates": "^0.28.14",
+    "expo-updates": "^0.28.15",
     "onesignal-expo-plugin": "^2.0.3",
     "react": "19.0.0",
     "react-native": "0.79.3",

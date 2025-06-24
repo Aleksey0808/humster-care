@@ -95,7 +95,7 @@
     ],
     "extra": {
       "eas": {
-        "projectId": "63997886-1de3-4d8c-8481-142ccfc7802e",
+        "projectId": "63997886-1de3-4d8c-8481-142ccfc7802e", 
         "build": {
           "experimental": {
             "ios": {
@@ -120,7 +120,7 @@
       "requestHeaders": {
         "expo-channel-name": "humstercare"
       },
-      "url": "https://u.expo.dev/63997886-1de3-4d8c-8481-142ccfc7802e"  
+      "url": "https://u.expo.dev/63997886-1de3-4d8c-8481-142ccfc7802e"    
     }
   }
 }
