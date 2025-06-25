@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "Humster Care",
+    "name": "Hamster Care",
     "slug": "humstercare",
     "version": "1.0.0",
     "orientation": "default",
@@ -120,7 +120,7 @@
       "requestHeaders": {
         "expo-channel-name": "humstercare"
       },
-      "url": "https://u.expo.dev/63997886-1de3-4d8c-8481-142ccfc7802e"  
+      "url": "https://u.expo.dev/63997886-1de3-4d8c-8481-142ccfc7802e"
     }
   }
 }
