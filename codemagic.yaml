@@ -9,14 +9,14 @@ workflows:
     environment: 
       ios_signing:         
         distribution_type: app_store
-        bundle_identifier: com.humstercarev
+        bundle_identifier: com.HamsterCarev
       vars:
         APP_STORE_APPLE_ID: "oluyemi319@gmail.com"
         APP_STORE_CONNECT_API_PRIVATE_KEY: "MIGTAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBHkwdwIBAQQgSlniC3ZtZh+wGtwYkI8RW+kYvsmkSHGZtduw7oAJauegCgYIKoZIzj0DAQehRANCAASwbxJY9yb8fDp2eKclm9HAjTPExyzWNFkGjt8WYHT9QmeB0hqB6bkgC0zR0SZGbzopd9yM697Rf4AVzb1cgBC5"
         APP_STORE_CONNECT_API_KEY_ID: "RL84XMACN4"
-        BUNDLE_ID: "com.humstercarev"
-        XCODE_WORKSPACE: "HumsterCare.xcworkspace"
-        XCODE_SCHEME: "HumsterCare"
+        BUNDLE_ID: "com.HamsterCarev"
+        XCODE_WORKSPACE: "HamsterCare.xcworkspace"
+        XCODE_SCHEME: "HamsterCare"
       xcode: latest
       cocoapods: default
     scripts:
@@ -29,10 +29,10 @@ workflows:
       - name: Copy entitlements files
         script: |
           echo "Copying entitlements files..."
-          cp HumsterCare.entitlements ios/HumsterCare/HumsterCare.entitlements
+          cp HamsterCare.entitlements ios/HamsterCare/HamsterCare.entitlements
           cp OneSignalNotificationServiceExtension.entitlements ios/OneSignalNotificationServiceExtension/OneSignalNotificationServiceExtension.entitlements
           echo "Copied entitlements files:"
-          ls -l ios/HumsterCare/HumsterCare.entitlements
+          ls -l ios/HamsterCare/HamsterCare.entitlements
           ls -l ios/OneSignalNotificationServiceExtension/OneSignalNotificationServiceExtension.entitlements
       - name: Set Info.plist values
         script: |
@@ -83,11 +83,11 @@ workflows:
     instance_type: mac_mini_m2
     environment:
       android_signing:
-        - HumsterCare
+        - HamsterCare
       groups:
         - google_play
       vars:
-        PACKAGE_NAME: "com.humstercarev"
+        PACKAGE_NAME: "com.HamsterCarev"
     scripts:
       - name: Set Android SDK location
         script: | 
