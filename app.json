@@ -2,6 +2,7 @@
   "expo": {
     "name": "Hamster Care",
     "slug": "hamstercare",
+    "scheme": "hamstercare",
     "version": "1.0.0",
     "orientation": "default",
     "icon": "./assets/logoIos.png",

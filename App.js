@@ -1,5 +1,5 @@
 
-import { View, Image, StyleSheet, StatusBar, AppState } from "react-native";
+import { View, Image, StyleSheet, StatusBar, AppState, Linking } from "react-native";
 import React, { useEffect } from "react";
 import { NavigationContainer } from "@react-navigation/native";
 import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
@@ -19,6 +19,7 @@ import TrainingScreen from "./src/screens/TrainingScreen";
 import HealthScreens from "./src/screens/HealthScreens";
 import SettingsScreen from "./src/screens/SettingsScreen";
 import MeetScreen from "./src/screens/MeetScreen";
+import { navigationRef, replace } from './src/navigationRef';
 
 
 const Stack = createStackNavigator();
@@ -63,6 +64,23 @@ const TabNavigator = () => {
 
 export default function App() {
 
+  useEffect(() => {
+  const handleDeepLink = (url) => {
+    if (!url || globalThis.__deeplinkRedirected) return;
+
+    globalThis.__deeplinkRedirected = true;
+    replace('Preview');
+  };
+
+  Linking.getInitialURL().then(handleDeepLink);
+
+  const subscription = Linking.addEventListener('url', ({ url }) => {
+    handleDeepLink(url);
+  });
+
+  return () => subscription.remove();
+}, []);
+
   const getPermission = async () => {
     if (AppState.currentState === "active") {
       await requestTrackingPermissionsAsync();
@@ -79,7 +97,7 @@ export default function App() {
     <GameProvider>
     <HamsterProvider>
     <TaskProvider>
-      <NavigationContainer>
+      <NavigationContainer ref={navigationRef}>
       <StatusBar 
             barStyle="light-content" 
             backgroundColor="transparent" 
