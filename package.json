@@ -9,6 +9,7 @@
     "web": "expo start --web"
   },
   "dependencies": {
+    "@expo/metro-config": "^0.20.17",
     "@react-native-async-storage/async-storage": "^1.24.0",
     "@react-native-firebase/analytics": "^22.2.1",
     "@react-native-firebase/app": "^22.2.1",
@@ -17,8 +18,10 @@
     "@react-navigation/stack": "^7.3.4",
     "@types/react": "^19.1.8",
     "axios": "^1.10.0",
+    "babel-preset-expo": "^13.2.3",
     "expo": "~53.0.11",
     "expo-build-properties": "^0.14.6",
+    "expo-module-scripts": "^4.1.9",
     "expo-screen-orientation": "^8.1.7",
     "expo-status-bar": "~2.2.3",
     "expo-tracking-transparency": "^5.2.4",
