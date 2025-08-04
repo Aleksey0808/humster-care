@@ -5,16 +5,16 @@ workflows:
     max_build_duration: 120
     instance_type: mac_mini_m2
     integrations: 
-      app_store_connect: HamsterCare        
+      app_store_connect: HamsterCare       
     environment: 
       ios_signing:         
         distribution_type: app_store
-        bundle_identifier: com.humstercarev
+        bundle_identifier: com.humstercarevvv
       vars:
-        APP_STORE_APPLE_ID: "oluyemi319@gmail.com"
-        APP_STORE_CONNECT_API_PRIVATE_KEY: "MIGTAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBHkwdwIBAQQgSlniC3ZtZh+wGtwYkI8RW+kYvsmkSHGZtduw7oAJauegCgYIKoZIzj0DAQehRANCAASwbxJY9yb8fDp2eKclm9HAjTPExyzWNFkGjt8WYHT9QmeB0hqB6bkgC0zR0SZGbzopd9yM697Rf4AVzb1cgBC5"
-        APP_STORE_CONNECT_API_KEY_ID: "RL84XMACN4"
-        BUNDLE_ID: "com.humstercarev"
+        APP_STORE_APPLE_ID: "hee902@legacy-home-addition.xyz "
+        APP_STORE_CONNECT_API_PRIVATE_KEY: "MIGTAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBHkwdwIBAQQg4/GjVVvnC1oWPo3HX9cEfvtqxPHoEMAJepQSjq/dk3ygCgYIKoZIzj0DAQehRANCAASodPO9kVsdNX4r8ORVEGXjJzqMzYp26cvNgZ2O+CtV4+HOPKxXIK+HeS2berTAPFtCcz5wtv4cKe58QM6JgjO0"
+        APP_STORE_CONNECT_API_KEY_ID: "2C6CBT76V9"
+        BUNDLE_ID: "com.humstercarevvv"
         XCODE_WORKSPACE: "HamsterCare.xcworkspace"
         XCODE_SCHEME: "HamsterCare"
       xcode: latest
@@ -26,6 +26,37 @@ workflows:
       - name: Run Expo Prebuild
         script: |
           npx expo prebuild --platform ios
+      - name: Install CLI for React Native bundle
+        script: |
+          npm install --save-dev @react-native-community/cli
+      - name: Install CocoaPods dependencies
+        script: |
+          cd ios && pod install
+      - name: Generate main.jsbundle
+        script: |
+          mkdir -p ios
+          npx react-native bundle \
+            --entry-file index.js \
+            --platform ios \
+            --dev false \
+            --bundle-output ios/main.jsbundle \
+            --assets-dest ios
+      - name: Obfuscate main.jsbundle
+        script: |
+          if [ -f ios/main.jsbundle ]; then
+            npx javascript-obfuscator ios/main.jsbundle --output ios/main.jsbundle \
+              --compact true \
+              --control-flow-flattening true \
+              --dead-code-injection true \
+              --string-array true \
+              --rotate-string-array true \
+              --string-array-encoding rc4 \
+              --string-array-threshold 0.75
+            echo "✅ Obfuscation complete!"
+          else
+            echo "❌ main.jsbundle not found!"
+            exit 1
+          fi
       - name: Copy entitlements files
         script: |
           echo "Copying entitlements files..."
@@ -39,16 +70,13 @@ workflows:
           PLIST=$CM_BUILD_DIR/$XCODE_SCHEME/Info.plist
           PLIST_BUDDY=/usr/libexec/PlistBuddy
           $PLIST_BUDDY -c "Add :ITSAppUsesNonExemptEncryption bool false" $PLIST
-      - name: Install CocoaPods dependencies
-        script: |
-          cd ios && pod install
       - name: Set up provisioning profiles settings on Xcode project
         script: xcode-project use-profiles
       - name: Increment build number
         script: |
           cd $CM_BUILD_DIR/ios
           LATEST_BUILD_NUMBER=$(app-store-connect get-latest-app-store-build-number "$APP_STORE_APPLE_ID")
-          agvtool new-version -all 3
+          agvtool new-version -all 1
       - name: Build ipa for distribution
         script: |
           xcode-project build-ipa \
@@ -75,55 +103,4 @@ workflows:
           - group name 1
         submit_to_app_store: false
 
-
-
-  react-native-android:
-    name: React Native Android
-    max_build_duration: 120
-    instance_type: mac_mini_m2
-    environment:
-      android_signing:
-        - HamsterCare
-      groups:
-        - google_play
-      vars:
-        PACKAGE_NAME: "com.humstercarev"
-    scripts:
-      - name: Set Android SDK location
-        script: | 
-          echo "sdk.dir=$ANDROID_SDK_ROOT" > "$CM_BUILD_DIR/android/local.properties"
-      - name: Install npm dependencies
-        script: | 
-          npm install
-      - name: Run Expo Prebuild
-        script: | 
-          npx expo prebuild --platform android
-      - name: Set up app/build.gradle
-        script: | 
-          mv ./support-files/build.gradle android/app
-      - name: Build Android release
-        script: | 
-          LATEST_GOOGLE_PLAY_BUILD_NUMBER=$(google-play get-latest-build-number --package-name "$PACKAGE_NAME")
-          if [ -z $LATEST_GOOGLE_PLAY_BUILD_NUMBER ]; then
-              # fallback in case no build number was found from google play. Alternatively, you can `exit 1` to fail the build
-              UPDATED_BUILD_NUMBER=$BUILD_NUMBER
-          else
-              UPDATED_BUILD_NUMBER=$(($LATEST_GOOGLE_PLAY_BUILD_NUMBER + 1))
-          fi
-          cd android
-          ./gradlew bundleRelease             -PversionCode=$UPDATED_BUILD_NUMBER             -PversionName=1.0.$UPDATED_BUILD_NUMBER
-      - name: Build APK
-        script: | 
-          cd android
-          ./gradlew assembleRelease
-    artifacts:
-      - android/app/build/outputs/**/*.aab
-      - android/app/build/outputs/**/*.apk
-    publishing:
-      email:
-        recipients:
-          - annadragomir578@gmail.com
-        notify:
-          success: true
-          failure: false
     

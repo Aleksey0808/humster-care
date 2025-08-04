@@ -1,7 +1,7 @@
 {
   "expo": {
     "name": "Hamster Care",
-    "slug": "humstercare",
+    "slug": "hamstercare",
     "version": "1.0.0",
     "orientation": "default",
     "icon": "./assets/logoIos.png",
@@ -34,9 +34,9 @@
           }
         ]
       },
-      "bundleIdentifier": "com.humstercarev",
+      "bundleIdentifier": "com.humstercarevvv",
       "associatedDomains": [
-        "humstercare.onelink.me"
+        "hamstercare.onelink.me"
       ]
     },
     "android": {
@@ -45,7 +45,7 @@
         "foregroundImage": "./assets/logoIos.png",
         "backgroundColor": "#ffffff"
       },
-      "package": "com.humstercarev",
+      "package": "com.humstercarevvv",
       "permissions": [
         "com.google.android.gms.permission.AD_ID"
       ],
@@ -91,21 +91,22 @@
             ]
           }
         }
-      ]
+      ],
+      "react-native-appsflyer"
     ],
     "extra": {
       "eas": {
-        "projectId": "63997886-1de3-4d8c-8481-142ccfc7802e",
+        "projectId": "d49e41b9-b1dd-4f3d-a11b-1abd90bde68e",
         "build": {
           "experimental": {
             "ios": {
               "appExtensions": [
                 {
                   "targetName": "OneSignalNotificationServiceExtension",
-                  "bundleIdentifier": "com.humstercarev.OneSignalNotificationServiceExtension",
+                  "bundleIdentifier": "com.humstercarevvv.OneSignalNotificationServiceExtension",
                   "entitlements": {
                     "com.apple.security.application-groups": [
-                      "group.com.humstercarev.onesignal"
+                      "group.com.humstercarevvv.onesignal"
                     ]
                   }
                 }
@@ -118,9 +119,9 @@
     "runtimeVersion": "1.0.1",
     "updates": {
       "requestHeaders": {
-        "expo-channel-name": "humstercare"
+        "expo-channel-name": "hamstercare"
       },
-      "url": "https://u.expo.dev/63997886-1de3-4d8c-8481-142ccfc7802e"
+      "url": "https://u.expo.dev/d49e41b9-b1dd-4f3d-a11b-1abd90bde68e" 
     }
   }
 }

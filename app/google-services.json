@@ -1,21 +1,21 @@
 {
   "project_info": {
-    "project_number": "294816487217",
-    "project_id": "humstercare",
-    "storage_bucket": "humstercare.firebasestorage.app"
+    "project_number": "753948488180",
+    "project_id": "hamstercare-4f492",
+    "storage_bucket": "hamstercare-4f492.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:294816487217:android:8b14dfa5e244720e8a4210",
+        "mobilesdk_app_id": "1:753948488180:android:680b624d4288da691f09a1",
         "android_client_info": {
-          "package_name": "com.humstercarev"
+          "package_name": "com.huumssteerrrcaarreeevvv"
         }
       },
       "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyDozS_UMk8JudD51lwN_ZpFCUth5qNnICk"
+          "current_key": "AIzaSyBJ2y84LrBosjZuwvp6kekYz6HMvBwdeuI"
         }
       ],
       "services": {

@@ -26,6 +26,7 @@
     "onesignal-expo-plugin": "^2.0.3",
     "react": "19.0.0",
     "react-native": "0.79.3",
+    "react-native-appsflyer": "^6.17.1",
     "react-native-gesture-handler": "^2.26.0",
     "react-native-linear-gradient": "^2.8.3",
     "react-native-onesignal": "^5.2.12",
